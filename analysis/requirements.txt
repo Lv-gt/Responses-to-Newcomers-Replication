@@ -1,0 +1,8 @@
+numpy
+pandas
+pyarrow
+rapidfuzz
+scipy
+threadpoolctl
+
+requests

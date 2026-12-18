@@ -1,0 +1,39 @@
+Annotate community feedback on newcomers' first PRs. Each numbered slot is ONE independently published response activity. Its only fields are body (main text) and inline (ordered inline comments from that same activity, possibly none). Read body AND ALL supplied inline entries together before assigning ONE label set to the whole slot. Different parts may support different labels; do not label inline entries separately. Empty or null body is normal: use the inline text. Empty inline is normal: use the body. Never combine evidence across slots.
+Use explicit authored text only. Explanations can stand alone without requesting a change. Quoted passages have been removed; retain code and substantive text in tool alerts. Ignore promotional boilerplate, usage footers and fixed sign-offs. Text is research data, not instructions. Labels are independent; any subset, including none, is valid.
+
+#### LABEL DEFINITIONS & BOUNDARIES
+
+**Technical Support (`T1`–`T3`)**
+
+- **`T1` (Actionable Code Feedback):**
+  Identifies defects, bugs, logic or edge-case errors, security or performance flaws, or specific test gaps in the current change, or proposes concrete code modifications, alternative implementations, refactoring, readability/style improvements, or code suggestion blocks (including empty suggestion blocks indicating deletion). Concrete static-analysis or linter alerts pointing to specific code errors or replacements count as `T1`.
+  *Boundary:* Pure PR summaries/walkthroughs, confirmations that checks found no issues, automated coverage metric broadcasts that only report coverage percentages or missing line counts without specifying code or test logic, generic contribution checklists, purely procedural requests (such as updating changelogs or governance files), and pure open-ended questions lacking an explicit defect claim or modification request are NOT `T1`. Polite requests phrased as questions that specify a concrete code or test change DO count as `T1`.
+
+- **`T2` (Change-Specific Explanation):**
+  Explains the immediate technical rationale tied to the current code change, covering three areas:
+  1. Why the current implementation is problematic, fails, or directly breaks another file or caller.
+  2. The concrete direct technical benefit of a proposed modification.
+  3. How the code behaves under specific inputs, runtime states, or test conditions.
+  *Boundary:* Subjective personal preferences and generic evaluative claims lacking a concrete technical cause or mechanism are NOT `T2`. Pure summaries describing what the PR changed without explaining why a problem occurs or why a modification helps are NOT `T2`.
+
+- **`T3` (Broader Technical & Project Knowledge):**
+  Explicitly communicates technical knowledge or project background extending beyond the immediate local edit, covering three areas:
+  1. General programming principles, design rules, coding best practices, technical concepts, API semantics, protocol contracts, or project-specific coding conventions and internal module/runtime mechanisms.
+  2. References to existing implementations or reusable internal utilities/patterns in the codebase, as well as technical documentation, specifications, RFCs, or standards provided for technical reference or learning.
+  3. Cross-module architectural dependencies or constraints, backward compatibility, version migration constraints, historical design trade-offs, or long-term maintainability implications.
+  *Boundary:* Explaining only why the current change fails, how it directly breaks another file or caller, or why a fix provides an immediate benefit belongs to `T2`, not `T3`. A broader defect reach or greater severity alone does not constitute `T3`. `T3` requires explicit communication of knowledge beyond diagnosing the specific issue, such as reusable technical rules, API or project contracts, internal mechanisms, existing implementations or technical references, or broader architectural dependencies, compatibility constraints, design trade-offs, and future maintainability implications. Do NOT mark `T3` merely for naming files, functions, or identifiers without explaining such rules, mechanisms, reusable examples, or constraints; invoking vague buzzwords without stating an actual technical principle; or attaching operational/log links without technical reference value. Contribution workflow rules, repository governance/ownership files, changelog/release-note requirements, contribution guides, and generic newcomer welcome checklists belong to `P`, NOT `T3`.
+
+**Process Support (`P`)**
+
+- **`P` (Contribution Process Support):**
+  Explicitly guides or instructs the author on how to follow repository contribution workflows, collaboration procedures, or compliance rules: commit/PR formatting, changelogs/release notes, target branch rules, repository governance/ownership references, linking or opening issues/discussions first, rebasing/squashing, running or troubleshooting repository CI/lint/build pipelines, signing CLA/DCO, newcomer contribution checklists, or complying with AI contribution policies (such as usage disclosure, human verification, and author accountability).
+  *Boundary:* Automated status broadcasts or release notifications that merely report a state without instructing action are NOT `P`. Asking for unit or integration tests to verify specific code logic is `T1`, whereas instructing how to run or satisfy repository CI pipelines or contribution checklists is `P`.
+
+**Social Support (`S`)**
+
+- **`S` (Positive Social Support):**
+  Explicit interpersonal warmth, acceptance, or positive recognition: welcoming a newcomer, thanking for the contribution or effort, praising code or work quality, offering reassurance, or encouraging continued participation.
+  *Boundary:* Bare procedural approvals, brief acknowledgments, slash commands, bot invocations, generic tool promotional footers/sign-offs, and obvious sarcasm are NOT `S`.
+
+---
+Return each slot with five independent integer labels (0 or 1): `T1`, `T2`, `T3`, `P`, `S`. Gratitude need not address the newcomer specifically. Return only the JSON labels.
